@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheetMailer — Personalized Mass Email & Automation for Google Sheets</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ffffff;
+            color: #1f2937;
+            -webkit-font-smoothing: antialiased;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 0%, rgba(66, 133, 244, 0.08) 0%, rgba(15, 157, 88, 0.04) 40%, rgba(255, 255, 255, 0) 75%);
+        }
+    </style>
+</head>
+<body class="hero-gradient min-h-screen flex flex-col justify-between selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Top Navigation Bar (Embed-Friendly) -->
+    <header class="w-full border-b border-slate-100 bg-white/90 backdrop-blur-md sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Custom Brand Logo SVG matching SheetMailer-logo.png -->
+                <div class="w-10 h-10 rounded-xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center p-1">
+                    <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SheetMailer Logo">
+                        <!-- Blue Top Envelope Flap -->
+                        <path d="M16 48L54 18C57.5 15.2 62.5 15.2 66 18L104 48V56H16V48Z" fill="#4285F4"/>
+                        <!-- White Spreadsheet Document Emerging -->
+                        <path d="M34 32C34 28.6863 36.6863 26 40 26H74L86 38V74H34V32Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                        <!-- Folded Corner -->
+                        <path d="M74 26V38H86L74 26Z" fill="#CBD5E1"/>
+                        <!-- 4x4 Multi-Color Grid -->
+                        <!-- Column 1: Blue -->
+                        <rect x="44" y="36" width="6.5" height="5.5" rx="1" fill="#4285F4"/>
+                        <rect x="44" y="44" width="6.5" height="5.5" rx="1" fill="#4285F4"/>
+                        <rect x="44" y="52" width="6.5" height="5.5" rx="1" fill="#4285F4"/>
+                        <rect x="44" y="60" width="6.5" height="5.5" rx="1" fill="#4285F4"/>
+                        <!-- Column 2: Red -->
+                        <rect x="52.5" y="36" width="6.5" height="5.5" rx="1" fill="#EA4335"/>
+                        <rect x="52.5" y="44" width="6.5" height="5.5" rx="1" fill="#EA4335"/>
+                        <rect x="52.5" y="52" width="6.5" height="5.5" rx="1" fill="#EA4335"/>
+                        <rect x="52.5" y="60" width="6.5" height="5.5" rx="1" fill="#EA4335"/>
+                        <!-- Column 3: Yellow -->
+                        <rect x="61" y="36" width="6.5" height="5.5" rx="1" fill="#FBBC05"/>
+                        <rect x="61" y="44" width="6.5" height="5.5" rx="1" fill="#FBBC05"/>
+                        <rect x="61" y="52" width="6.5" height="5.5" rx="1" fill="#FBBC05"/>
+                        <rect x="61" y="60" width="6.5" height="5.5" rx="1" fill="#FBBC05"/>
+                        <!-- Column 4: Green -->
+                        <path d="M69.5 36L76 41.5H69.5V36Z" fill="#0F9D58"/>
+                        <rect x="69.5" y="44" width="6.5" height="5.5" rx="1" fill="#0F9D58"/>
+                        <rect x="69.5" y="52" width="6.5" height="5.5" rx="1" fill="#0F9D58"/>
+                        <rect x="69.5" y="60" width="6.5" height="5.5" rx="1" fill="#0F9D58"/>
+                        <!-- Left Yellow Envelope Wing -->
+                        <path d="M16 52L54 78L20 102C17.5 100.2 16 97.2 16 94V52Z" fill="#FBBC05"/>
+                        <!-- Right Red Envelope Wing -->
+                        <path d="M104 52L66 78L100 102C102.5 100.2 104 97.2 104 94V52Z" fill="#EA4335"/>
+                        <!-- Bottom Light Flap -->
+                        <path d="M20 102L60 74L100 102C98.2 103.3 96 104 93.5 104H26.5C24 104 21.8 103.3 20 102Z" fill="#F1F5F9"/>
+                        <!-- Green Diagonal V-Trim -->
+                        <path d="M16 49L56.5 76.5C58.6 77.9 61.4 77.9 63.5 76.5L104 99V103L63.5 81C61.4 82.4 58.6 82.4 56.5 81L16 54V49Z" fill="#0F9D58"/>
+                    </svg>
+                </div>
+                <!-- Two-Tone Brand Wordmark -->
+                <span class="font-bold text-xl tracking-tight">
+                    <span class="text-[#4B5563]">Sheet</span><span class="text-[#4285F4]">Mailer</span>
+                </span>
+                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-[#4285F4] border border-blue-200/70">
+                    Google Workspace Add-on
+                </span>
+            </div>
+
+            <div class="flex items-center gap-4 text-sm font-medium text-slate-600">
+                <a href="#features" class="hover:text-[#4285F4] transition-colors">Features</a>
+                <a href="mailto:olawalealade7@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#4285F4] text-white hover:bg-blue-600 transition-all shadow-xs">
+                    <span>Support</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 sm:pb-20 text-center">
+            <!-- Four-Color Brand Accent Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/90 text-slate-700 text-xs sm:text-sm font-medium mb-6 shadow-2xs">
+                <span class="flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-[#4285F4]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#EA4335]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#FBBC05]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#0F9D58]"></span>
+                </span>
+                <span>Built natively for Google Sheets™ &amp; Gmail™</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 max-w-3xl mx-auto leading-[1.15]">
+                Personalized Mass Email &amp; Automation for <span class="text-[#0F9D58]">Google Sheets</span>
+            </h1>
+
+            <p class="mt-5 text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                <strong class="font-semibold text-[#4B5563]">Sheet</strong><strong class="font-semibold text-[#4285F4]">Mailer</strong> turns your Google Sheets spreadsheet into a personalized email outreach and campaign studio—without leaving your sheet.
+            </p>
+
+            <!-- Visual Spreadsheet-to-Email Illustration Badge -->
+            <div class="mt-10 max-w-3xl mx-auto bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center text-left">
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                        <div class="text-xs font-semibold text-[#0F9D58] uppercase tracking-wider mb-1">1. Sheet Columns</div>
+                        <div class="font-mono text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded">
+                            {{Full Name}} • {{Company}}
+                        </div>
+                    </div>
+                    <div class="hidden sm:flex justify-center text-[#4285F4]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                        <div class="text-xs font-semibold text-[#4285F4] uppercase tracking-wider mb-1">2. Sent via Gmail</div>
+                        <div class="text-xs text-slate-600">
+                            Personalized delivery, smart slots &amp; live open tracking.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Features Section -->
+        <section id="features" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Key Features</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-500">Everything you need to run compliant, high-converting email campaigns inside Google Sheets.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Feature 1 (Blue) -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-[#4285F4]/40 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#4285F4] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 mb-2">Compose View &amp; Developer Mode (HTML)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Write emails with a rich formatting toolbar or paste full custom HTML templates for complete design control.
+                    </p>
+                </div>
+
+                <!-- Feature 2 (Green) -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-[#0F9D58]/40 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0F9D58] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 mb-2">Dynamic Spreadsheet Variables</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Automatically detect Row 1 column headers (such as <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-800 text-xs font-mono">{{Full Name}}</code>) or create new variables on the fly.
+                    </p>
+                </div>
+
+                <!-- Feature 3 (Yellow/Amber) -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-[#FBBC05]/60 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-[#F59E0B] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 mb-2">Saved Message Library</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Save, reuse, and manage your email templates directly inside your spreadsheet without external accounts.
+                    </p>
+                </div>
+
+                <!-- Feature 4 (Red) -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-[#EA4335]/40 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-red-50 text-[#EA4335] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 mb-2">Smart Scheduling &amp; Autopilot</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Schedule multi-slot sending times or run Autopilot on specific days of the week with daily sending caps that respect your Google account's daily quota.
+                    </p>
+                </div>
+
+                <!-- Feature 5 (Blue/Green Hybrid) -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-[#4285F4]/40 transition-all md:col-span-2 lg:col-span-2">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#4285F4] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 mb-2">Open Tracking &amp; Unsubscribe Support</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Monitor email open counts directly inside your Google Sheet and include easy opt-out links in your messages to stay compliant with anti-spam standards.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support & Privacy Assurance Banner -->
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div class="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-md relative overflow-hidden">
+                <!-- Four-Color Top Accent Strip -->
+                <div class="absolute top-0 left-0 right-0 h-1.5 flex">
+                    <div class="w-1/4 bg-[#4285F4]"></div>
+                    <div class="w-1/4 bg-[#EA4335]"></div>
+                    <div class="w-1/4 bg-[#FBBC05]"></div>
+                    <div class="w-1/4 bg-[#0F9D58]"></div>
+                </div>
+                <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-[#60A5FA] mb-1">Privacy-First Architecture</div>
+                    <h3 class="text-lg sm:text-xl font-bold">Your data never leaves Google Workspace</h3>
+                    <p class="text-sm text-slate-300 mt-1 max-w-xl">
+                        All recipient lists, templates, and campaign settings remain stored inside your own Google Spreadsheet. Need help or custom support? Reach out anytime.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <a href="mailto:olawalealade7@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#4285F4] hover:bg-blue-500 text-white font-semibold text-sm transition-colors shadow-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Contact Developer</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 bg-slate-50/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
+            <div>
+                <span class="font-bold"><span class="text-[#4B5563]">Sheet</span><span class="text-[#4285F4]">Mailer</span></span> &bull; Support &amp; Contact: <span class="font-medium text-slate-800">Olawale Alade</span> (<a href="mailto:olawalealade7@gmail.com" class="text-[#4285F4] font-medium hover:underline">olawalealade7@gmail.com</a>)
+            </div>
+            <div class="text-slate-400">
+                &copy; 2026 SheetMailer. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
