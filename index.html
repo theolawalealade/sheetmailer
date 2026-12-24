@@ -36,12 +36,21 @@
                 </span>
             </div>
 
-            <div class="navbar-actions">
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-menu" aria-label="Open navigation menu">
+                <svg class="icon-menu" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg class="icon-close" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div id="primary-nav-menu" class="navbar-actions">
                 <a href="index.html" class="nav-link nav-link--active" aria-current="page">Home</a>
                 <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
                 <a href="terms-of-service.html" class="nav-link">Terms &amp; Conditions</a>
                 <a href="#features" class="nav-link">Features</a>
-                <a href="mailto:olawalealade7@gmail.com" class="btn-primary">
+                <a href="support.html" class="btn-primary">
                     <span>Support</span>
                 </a>
             </div>
@@ -183,7 +192,7 @@
                     </p>
                 </div>
                 <div class="assurance-action">
-                    <a href="mailto:olawalealade7@gmail.com" class="btn-banner">
+                    <a href="support.html" class="btn-banner">
                         <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
@@ -201,6 +210,8 @@
                 <span class="brand-strong"><span class="brand-sheet">Sheet</span><span class="brand-mailer">Mailer</span></span> &bull; Support &amp; Contact: <span class="footer-author">Olawale Alade</span> (<a href="mailto:olawalealade7@gmail.com" class="footer-link">olawalealade7@gmail.com</a>)
             </div>
             <div class="footer-meta">
+                <a href="support.html">Support</a>
+                <span aria-hidden="true" class="footer-sep">&bull;</span>
                 <a href="privacy-policy.html">Privacy Policy</a>
                 <span aria-hidden="true" class="footer-sep">&bull;</span>
                 <a href="terms-of-service.html">Terms of Service</a>
@@ -210,5 +221,6 @@
         </div>
     </footer>
 
+    <script src="src/js/main.js" defer></script>
 </body>
 </html>

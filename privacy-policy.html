@@ -36,12 +36,21 @@
                 </span>
             </div>
 
-            <div class="navbar-actions">
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-menu" aria-label="Open navigation menu">
+                <svg class="icon-menu" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg class="icon-close" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div id="primary-nav-menu" class="navbar-actions">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="privacy-policy.html" class="nav-link nav-link--active" aria-current="page">Privacy Policy</a>
                 <a href="terms-of-service.html" class="nav-link">Terms &amp; Conditions</a>
                 <a href="index.html#features" class="nav-link">Features</a>
-                <a href="mailto:olawalealade7@gmail.com" class="btn-primary">
+                <a href="support.html" class="btn-primary">
                     <span>Support</span>
                 </a>
             </div>
@@ -197,10 +206,13 @@
                     <a href="index.html">Home</a>
                     <span aria-hidden="true">&bull;</span>
                     <a href="terms-of-service.html">Terms of Service</a>
+                    <span aria-hidden="true">&bull;</span>
+                    <a href="support.html">Support</a>
                 </nav>
             </div>
         </div>
     </main>
 
+    <script src="src/js/main.js" defer></script>
 </body>
 </html>

@@ -77,13 +77,16 @@ sheetmailer/
 │   │   └── images/
 │   │       ├── sheetmailer-icon.png     # Cropped logo mark for navbar & banners
 │   │       └── sheetmailer-logo.png     # Full SheetMailer logo with wordmark
-│   └── css/
-│       └── styles.css                   # Unified brand stylesheet & floating navbar styles
+│   ├── css/
+│   │   └── styles.css                   # Unified brand stylesheet & responsive floating navbar
+│   └── js/
+│       └── main.js                      # Mobile hamburger menu & Gmail support form handler
 ├── .nojekyll                            # Serves static files directly on GitHub Pages
 ├── favicon.ico                          # Multi-size browser favicon (16/32/48px)
 ├── google35628d9d70d3847d.html          # Google site verification file (do not modify)
 ├── index.html                           # SheetMailer landing page
 ├── privacy-policy.html                  # Privacy Policy (Google API Limited Use compliant)
+├── support.html                         # Dedicated Support request form connected to Gmail
 ├── terms-of-service.html                # Terms of Service & anti-spam compliance
 └── README.md                            # Project documentation
 ```
@@ -94,9 +97,10 @@ sheetmailer/
 
 ## Pages & Deployment
 
-The site is pure static HTML and CSS with no build step required. Pushing to the `main` branch automatically publishes the repository root via [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
+The site is pure static HTML, CSS, and lightweight vanilla JavaScript with no build step required. Pushing to the `main` branch automatically publishes the repository root via [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
 
 - **Home:** [`index.html`](index.html)
+- **Support:** [`support.html`](support.html) (delivers submissions directly to `olawalealade7@gmail.com` via FormSubmit, with one-time Gmail activation on first submission)
 - **Privacy Policy:** [`privacy-policy.html`](privacy-policy.html)
 - **Terms of Service:** [`terms-of-service.html`](terms-of-service.html)
 
